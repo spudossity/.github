@@ -1,0 +1,24 @@
+name: Work item
+description: Track a feature, bug, or infra task for the dev team
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What should change for the user?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria / repro steps
+      description: Concrete, checkable outcomes for QA (or repro steps for a bug).
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Non-goals / constraints
+      description: What not to touch, plus target branch if not `main`.
+    validations:
+      required: false
