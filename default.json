@@ -90,7 +90,10 @@
       "matchFileNames": [
         "mirror/images.yaml"
       ],
-      "autoReplaceGlobalMatch": true
+      "autoReplaceGlobalMatch": true,
+      "schedule": [
+        "before 6am on monday"
+      ]
     },
     {
       "description": "Automerge first-party ACR image bumps in gitops dev overlays once required checks pass",
