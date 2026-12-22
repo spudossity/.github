@@ -12,6 +12,12 @@
   "prHourlyLimit": 2,
   "prConcurrentLimit": 5,
   "minimumReleaseAge": "3 days",
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "labels": [
+      "security"
+    ]
+  },
   "ignorePaths": [
     "**/node_modules/**",
     "**/bower_components/**",
