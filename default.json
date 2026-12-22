@@ -1,0 +1,83 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    "customManagers:githubActionsVersions"
+  ],
+  "automerge": false,
+  "prHourlyLimit": 2,
+  "prConcurrentLimit": 5,
+  "minimumReleaseAge": "3 days",
+  "ignorePaths": [
+    "**/node_modules/**",
+    "**/bower_components/**",
+    "**/vendor/**",
+    "**/examples/**",
+    "**/__tests__/**",
+    "**/test/**",
+    "**/tests/**",
+    "**/__fixtures__/**",
+    "**/.mise/locks/**",
+    "**/.config/mise/locks/**",
+    "**/workloads/_template/**",
+    "**/*.upstream"
+  ],
+  "argocd": {
+    "managerFilePatterns": [
+      "/(^|/)clusters/.+/apps/.+\\.ya?ml$/"
+    ]
+  },
+  "kubernetes": {
+    "managerFilePatterns": [
+      "/(^|/)apps/.+\\.ya?ml$/",
+      "/(^|/)workloads/.+\\.ya?ml$/"
+    ]
+  },
+  "packageRules": [
+    {
+      "description": "Group non-major GitHub Actions updates weekly",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest",
+        "pin",
+        "pinDigest"
+      ],
+      "groupName": "GitHub Actions (non-major)",
+      "schedule": [
+        "before 6am on monday"
+      ]
+    },
+    {
+      "description": "Group all spudossity/actions updates into one PR",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchPackageNames": [
+        "/^spudossity\\/actions(/|$)/"
+      ],
+      "groupName": "spudossity/actions",
+      "schedule": [
+        "at any time"
+      ]
+    },
+    {
+      "description": "First-party ACR app images: no release age gate, one PR per app",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "/^crspudossity\\.azurecr\\.io\\/apps\\//"
+      ],
+      "minimumReleaseAge": "0 days",
+      "groupName": "{{{depName}}}",
+      "schedule": [
+        "at any time"
+      ]
+    }
+  ]
+}
