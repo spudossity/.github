@@ -6,6 +6,7 @@
     "customManagers:githubActionsVersions"
   ],
   "automerge": false,
+  "platformAutomerge": true,
   "dependencyDashboard": {
     "enabled": true
   },
@@ -72,7 +73,8 @@
       "groupName": "spudossity/actions",
       "schedule": [
         "at any time"
-      ]
+      ],
+      "minimumReleaseAge": "0 days"
     },
     {
       "description": "First-party ACR app images: no release age gate, one PR per app",
@@ -114,6 +116,19 @@
         "clusters/*/dev/**"
       ],
       "automerge": true
+    },
+    {
+      "description": "First-party ACR workload images in workloads/*/base: leave base tags alone so dev-overlay bumps stay overlay-only and automerge",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "/^crspudossity\\.azurecr\\.io\\/(apps|agents|tools)\\//"
+      ],
+      "matchFileNames": [
+        "workloads/*/base/**"
+      ],
+      "enabled": false
     }
   ],
   "customManagers": [
