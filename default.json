@@ -71,13 +71,36 @@
         "docker"
       ],
       "matchPackageNames": [
-        "/^crspudossity\\.azurecr\\.io\\/apps\\//"
+        "/^crspudossity\\.azurecr\\.io\\/(apps|agents|tools)\\//"
       ],
       "minimumReleaseAge": "0 days",
       "groupName": "{{{depName}}}",
       "schedule": [
         "at any time"
       ]
+    },
+    {
+      "description": "mirror/images.yaml: bump both the source and target tag of each pair",
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "matchFileNames": [
+        "mirror/images.yaml"
+      ],
+      "autoReplaceGlobalMatch": true
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Track upstream platform images in spudossity/gitops mirror/images.yaml (source/target pairs)",
+      "managerFilePatterns": [
+        "/(^|/)mirror/images\\.yaml$/"
+      ],
+      "matchStrings": [
+        "(?m)^[ \\t]*-[ \\t]*source:[ \\t]*(?<depName>[^\\s:@]+(?::\\d+)?(?:/[^\\s:@]+)+):(?<currentValue>[^\\s@#]+)(?:@(?<currentDigest>sha256:[a-f0-9]+))?[ \\t]*(?:\\n[ \\t]*#[^\\n]*)*\\n[ \\t]*target:[ \\t]*\\S+"
+      ],
+      "datasourceTemplate": "docker"
     }
   ]
 }
