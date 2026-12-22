@@ -6,6 +6,9 @@
     "customManagers:githubActionsVersions"
   ],
   "automerge": false,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "prHourlyLimit": 2,
   "prConcurrentLimit": 5,
   "minimumReleaseAge": "3 days",
@@ -88,6 +91,20 @@
         "mirror/images.yaml"
       ],
       "autoReplaceGlobalMatch": true
+    },
+    {
+      "description": "Automerge first-party ACR image bumps in gitops dev overlays once required checks pass",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "/^crspudossity\\.azurecr\\.io\\/(apps|agents|tools)\\//"
+      ],
+      "matchFileNames": [
+        "workloads/*/overlays/*/dev/**",
+        "clusters/*/dev/**"
+      ],
+      "automerge": true
     }
   ],
   "customManagers": [
